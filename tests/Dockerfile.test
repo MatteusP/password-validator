@@ -1,0 +1,17 @@
+FROM python:3.10-slim
+
+WORKDIR /workspace
+
+# Instalar pytest
+RUN pip install pytest pytest-cov requests
+
+# Copiar os requerimentos do app
+COPY app/requirements.txt ./app/
+RUN pip install --no-cache-dir -r app/requirements.txt
+
+# Copiar o código da aplicação e dos testes
+COPY app/ ./app/
+COPY tests/ ./tests/
+
+# O comando padrão será rodar o pytest
+CMD ["pytest", "tests/", "-v"]
